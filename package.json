@@ -1,0 +1,12 @@
+{
+  "name": "ivanaapp",
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "firebase": "^11.10.0"
+  }
+}

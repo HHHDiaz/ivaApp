@@ -1,0 +1,1118 @@
+:root {
+    --main-color: #00bb88;
+    --second-color: #ff52c5;
+    --third-color: #5a30f2;
+    --dark-color: #292929;
+    --light-color: #f9f9f9;
+}
+
+@font-face {
+    font-family: 'ivana';
+    src: url('/static/assets/fonts/Sanseriffic.otf');
+}
+
+@font-face {
+    font-family: 'slider';
+    src: url('/static/assets/fonts/Goodmarker.ttf');
+}
+
+body {
+    margin: 0px;
+    padding: 0px;
+    background-color: var(--light-color);
+    /* background: var(--main-color);
+    background: -webkit-linear-gradient(33deg, rgba(0, 187, 136, 0.89) 25%, rgba(249, 249, 249, 1) 75%);
+    background: -moz-linear-gradient(33deg, rgba(0, 187, 136, 0.89) 25%, rgba(249, 249, 249, 1) 75%);
+    background: linear-gradient(33deg, rgba(0, 187, 136, 0.89) 25%, rgba(249, 249, 249, 1) 75%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#00BB88",
+            endColorstr="#F9F9F9",
+            GradientType=0); */
+    width: 100%;
+    height: 100%;
+    font-family: ivana;
+}
+
+.main {
+    position: relative;
+    margin: 0px;
+    padding: 0px;
+    width: 100vw;
+}
+
+/* ++++++++++++++++++++          SECTION          ++++++++++++++++++++ */
+
+.section {
+    width: 100vw;
+    margin: 10vh 0px 0px 0px;
+    padding: 0px;
+}
+
+.imgSec1 {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    z-index: -1;
+}
+
+/* ----------   LOADER   ---------- */
+
+.loading {
+    display: flex;
+    justify-content: center;
+}
+
+.loading::after {
+    content: "";
+    width: 50px;
+    height: 50px;
+    border: 2px solid transparent;
+    border-top-color: var(--main-color);
+    border-radius: 50%;
+    animation: loading 1s linear infinite;
+    position: fixed;
+    top: 45%;
+    left: 45%;
+    z-index: 200;
+}
+
+@keyframes loading {
+    to {
+        transform: rotate(1turn)
+    }
+}
+
+/* ++++++++++++++++++++          ERROR          ++++++++++++++++++++ */
+
+.error1 {
+    position: absolute;
+    background-color: var(--second-color);
+    color: var(--light-color);
+    bottom: 0px;
+    width: 100%;
+    font-size: 20px;
+    text-align: center;
+    z-index: 2000;
+}
+
+.succes {
+    position: absolute;
+    background-color: var(--third-color);
+    color: var(--light-color);
+    top: 0px;
+    width: 100%;
+    font-size: 20px;
+    text-align: center;
+    z-index: 2000;
+}
+
+/* ++++++++++++++++++++          HEADER          ++++++++++++++++++++ */
+
+.header {
+    width: 100%;
+    height: 10vh;
+    display: flex;
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    z-index: 10;
+    position: fixed;
+    top: 0px;
+    left: 0%;
+}
+
+.header img {
+    height: 8vh;
+    margin: 1vh;
+}
+
+.divHeader {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.divHeader h1 {
+    font-size: 4vh;
+    color: var(--dark-color);
+    margin: 0%;
+}
+
+.divHeader h2 {
+    font-size: 3vh;
+    color: var(--dark-color);
+    margin: 0% 10vw 0% 0%;
+}
+
+.header svg {
+    position: absolute;
+    top: 3vh;
+    right: 2vh;
+    cursor: pointer;
+}
+
+/* ++++++++++++++++++++          NAVBAR          ++++++++++++++++++++ */
+
+.navbar {
+    width: 100%;
+    height: 10vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 12vh;
+    left: 0%;
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+.navDivPC1 {
+    width: 60%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.navDivPC1 div {
+    height: 100%;
+    width: 25%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.navDivPC1 div a {
+    text-shadow: 2px 2px 4px var(--dark-color);
+    color: var(--main-color);
+    font-size: 12px;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+    align-content: center;
+    height: 100%;
+    width: 100%;
+}
+.navDivPC1 div a:hover {
+    box-shadow: 5px 5px 10px var(--dark-color);
+    color: var(--light-color);
+    background-color: var(--main-color);
+}
+
+.navDivPC2 {
+    width: 40%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: end;
+}
+
+.navCel {
+    width: 100vw;
+    height: 85vh;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    position: absolute;
+    left: 0%;
+    top: 0%;
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+.navDivCel1 {
+    width: 100%;
+    height: 70vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    top: 15vh;
+    left: 0%;
+}
+
+.navDivCel1 div {
+    height: 15vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navDivCel1 div a {
+    margin: 0%;
+    font-size: 3vh;
+    color: var(--main-color);
+    text-shadow: 2px 2px 2px var(--dark-color);
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.navDivCel1 div:hover {
+    color: var(--light-color);
+    background-color: var(--main-color);
+}
+
+.navDivCel2 {
+    width: 100%;
+    height: 15vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+/* ++++++++++++++++++++          BANNER1          ++++++++++++++++++++ */
+
+.banner {
+    display: flex;
+    height: 40vh;
+    align-items: center;
+}
+
+.banner1 {
+    width: 60vw;
+}
+
+.banner1 h2 {
+    color: var(--main-color);
+    text-transform: uppercase;
+    font-size: 5vh;
+    margin-left: 5vw;
+    text-shadow: 2px 2px 2px var(--dark-color);
+}
+
+.banner1 h4 {
+    margin-left: 5vw;
+    color: var(--dark-color);
+    font-size: 3vh;
+}
+
+.banner2 {
+    position: relative;
+    width: 40vw;
+}
+
+.triangulo-redondeado,
+.triangulo-redondeado:before,
+.triangulo-redondeado:after {
+    position: absolute;
+    top: calc(50% - 5vw);
+    right: calc(50% - 5vw);
+    display: block;
+    background: var(--main-color);
+    width: 10vw;
+    height: 10vw;
+    border-top-right-radius: 25px;
+    z-index: -1;
+}
+
+.triangulo-redondeado {
+    transform: rotate(-45deg) skewX(-30deg) scale(1, .866);
+}
+
+.triangulo-redondeado:before,
+.triangulo-redondeado:after {
+    content: '';
+    position: absolute;
+}
+
+.triangulo-redondeado:before {
+    transform: rotate(-135deg) skewX(-45deg) scale(1.414, .707) translate(0, -50%);
+}
+
+.triangulo-redondeado:after {
+    transform: rotate(135deg) skewY(-45deg) scale(.707, 1.414) translate(50%);
+}
+
+.svgContainer {
+    position: relative;
+    height: 30vh;
+    width: 40vw;
+}
+
+.svgContainer img {
+    height: 30vh;
+    width: 30vw;
+    position: absolute;
+    top: 10%;
+    right: 10%;
+}
+
+/* ++++++++++++++++++++          SLIDER          ++++++++++++++++++++ */
+
+.slider {
+    width: 100vw;
+    height: 30vh;
+    margin: 10vh 0px 0px 0px;
+}
+
+.slider img {
+margin: auto;
+    height: 20vh;
+}
+
+.sl1 {
+    background: #00BB88;
+    background: linear-gradient(233deg, rgba(0, 187, 136, 0.89) 25%, rgba(249, 249, 249, 1) 75%);
+}
+
+.sl2 {
+    background: #FF52C5;
+    background: linear-gradient(233deg, rgba(255, 82, 197, 0.89) 25%, rgba(249, 249, 249, 1) 75%);
+}
+
+.sl3 {
+    background: #5A30F2;
+    background: linear-gradient(233deg, rgba(90, 48, 242, 0.89) 25%, rgba(249, 249, 249, 1) 75%);
+}
+
+.sl1 a,
+.sl3 a,
+.sl2 a{
+    display: flex;
+    text-decoration: none;
+    color: var(--dark-color);
+    cursor: pointer;
+}
+.sl1p1,
+.sl3p1,
+.sl2p1{
+    margin: 5vw 0px 10vh 5vw ;
+    font-size: 5vw;
+    font-family: slider;
+}
+.sl1p2,
+.sl3p2,
+.sl2p2{
+    margin: 10vh 5vw 0px 0px;
+    font-size: 5vw;
+    font-family: slider;
+}
+
+.slider-container {
+    overflow: hidden;
+    width: 100vw;
+    position: relative;
+}
+
+.slider-track {
+    display: flex;
+    transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 20vh;
+    background-color: #ddd;
+    font-size: 3em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+}
+
+.pagination {
+    text-align: center;
+    margin-top: 2vh;
+}
+
+.pagination .dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin: 0 1vh;
+    background-color: #ccc;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.pagination .dot.active {
+    background-color: #333;
+}
+
+.prev {
+    position: absolute;
+    bottom: 25%;
+    left: 0%;
+}
+
+.next {
+    position: absolute;
+    bottom: 25%;
+    right: 0%;
+}
+
+/* ++++++++++++++++++++          FORMLOGIN          ++++++++++++++++++++ */
+
+.formLogin {
+    width: 60vw;
+    max-width: 450px;
+    margin: auto;
+    padding: 10vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 25px;
+    border: solid 2px var(--main-color);
+    background-color: var(--light-color);
+}
+
+/* ++++++++++++++++++++          MENU ADMIN          ++++++++++++++++++++ */
+
+.divMenu {
+    width: 80%;
+    display: flex;
+    border-radius: 25px;
+    padding: 5%;
+    justify-content: space-around;
+    margin: 2vh auto 5vh auto;
+    flex-wrap: wrap;
+    background-color: var(--light-color);
+}
+
+.divMenu div {
+    border: solid 2px var(--main-color);
+    width: 100px;
+    height: 100px;
+    border-radius: 25px;
+    cursor: pointer;
+    background-color: var(--light-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 10px;
+    cursor: pointer;
+}
+
+
+.divMenu div a {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: var(--dark-color);
+}
+
+/* ++++++++++++++++++++          SCHEDULE          ++++++++++++++++++++ */
+
+.schedule {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.dateTitle {
+    padding: 10px;
+    width: 50vw;
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    border-radius: 25px;
+    margin: auto;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.titleHour{
+    width: 100%;
+    height: 30px;
+}
+
+.selectHour{
+    width: 100%;
+    min-height: 15vh;
+}
+
+.calendar-container {
+    display: flex;
+    flex-direction: column;
+    background: var(--light-color);
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 1vw;
+    width: 90vw;
+    margin: auto;
+    height: 45vh;
+    position: relative;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.monthYear {
+    margin: 0px;
+}
+
+.calendar-header button {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    margin-top: 1vh;
+    font-weight: bold;
+}
+
+#calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    margin-top: 1vh;
+}
+
+.divDay1 {
+    padding: 1vh;
+    border-radius: 4px;
+    color: var(--second-color);
+}
+
+.divDay {
+    padding: 1vh;
+    border-radius: 4px;
+    color: var(--dark-color);
+}
+
+.divDay:hover {
+    background: #e0e0e0;
+    cursor: pointer;
+}
+
+.divDayAll {
+    animation-name: example;
+    animation-duration: .5s;
+    animation-timing-function: ease-in;
+    animation-fill-mode: forwards;
+}
+
+@keyframes example {
+    0% {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+    }
+
+    20% {
+        position: absolute;
+        top: 5px;
+        left: 5px;
+        width: 5px;
+        height: 5px;
+    }
+
+    50% {
+        position: absolute;
+        top: 5px;
+        left: 5px;
+        width: 5px;
+        height: 5px;
+    }
+
+    100% {
+        margin: auto;
+        width: 85vw;
+        height: 40vh;
+        background-color: var(--light-color);
+        position: absolute;
+        top: 5px;
+        left: 5px;
+    }
+}
+
+.hourDayContainer {
+    display: flex;
+}
+
+.hourDayBtn {
+    margin: auto;
+    width: 50%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.hourDayTitle {
+    width: 30vw;
+    height: 25vh;
+}
+
+.hourDayH3 {
+    font-size: 55px;
+    margin: 0%;
+}
+
+.hourDayTitle p {
+    margin: 0%;
+}
+
+.hourDay {
+    width: 85vw;
+    height: 35vh;
+    font-size: 2vh;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.hourDayP,
+.hourDayA {
+    width: 50px;
+    height: 25px;
+    margin: 5px;
+    font-size: 20px;
+    text-align: center;
+    border: solid 1px var(--main-color);
+    color: var(--main-color);
+}
+
+.hourDayP:hover,
+.hourDayA:hover {
+    background-color: var(--main-color);
+    color: var(--light-color);
+}
+
+.hourDayPS,
+.hourDayAll {
+    background-color: var(--main-color);
+    color: var(--light-color);
+}
+
+.registerSchedule {
+    background: var(--light-color);
+    border-radius: 8px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 90%;
+}
+
+.registerSchedule h3 {
+    margin: 3%;
+}
+
+.selectDate {
+    width: 50vw;
+    max-width: 450px;
+    height: 40px;
+    border: solid 2px var(--main-color);
+    color: var(--light-color);
+    margin: auto;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.selectHour {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+}
+
+.hour {
+    width: 50px;
+    height: 20px;
+    margin: 5px;
+    border: solid 2px var(--main-color);
+    color: var(--main-color);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.hour:hover{
+    background-color: var(--main-color);
+    color: var(--light-color);
+}
+
+.selectoption1 {
+    border: none;
+    font-size: 20px;
+    color: var(--light-color);
+    background-color: var(--main-color);
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    font-weight: bold;
+}
+
+.divooption {
+    position: relative;
+    height: 70px;
+    width: 250px;
+}
+
+.labeloption {
+    position: absolute;
+    pointer-events: none;
+    top: -0.75vh;
+    font-size: 2vh;
+    margin-left: 5%;
+    transition: transform 0.3s ease;
+    color: var(--dark-color);
+}
+
+.selectoption {
+    width: 91%;
+    margin: auto 4.5%;
+    background-color: var(--light-color);
+    border: none;
+    height: 5vh;
+    border-bottom: solid 2px var(--main-color);
+}
+
+/* ++++++++++++++++++++          ENROLLMENT SECTION          ++++++++++++++++++++ */
+
+.historyDiv {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--light-color);
+    width: 80vw;
+    margin: auto;
+}
+
+.historyDiv h2 {
+    font-size: 3vh;
+    margin: 1vh auto;
+}
+.historyDiv h3 {
+    font-size: 2vh;
+    margin: 2vh ;
+}
+
+.clinicHistory{
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+}
+
+.ipthis {
+    display: flex;
+    justify-content: space-around;
+    width: 60vw;
+    font-size: 2vh;
+    margin: 1vh auto;
+}
+
+/* ++++++++++++++++++++          APPOINTMENT          ++++++++++++++++++++ */
+
+.appointment {
+    width: 90%;
+    max-width: 500px;
+    background-color: var(--light-color);
+    border: solid 2px var(--main-color);
+    border-radius: 25px;
+    margin: auto;
+}
+
+.appointment h3 {
+    text-align: center;
+}
+
+.dateContainer {
+    display: flex;
+    flex-direction: column;
+}
+
+.dates {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    color: var(--main-color);
+    font-weight: bold;
+    font-size: large;
+}
+
+.row {
+    cursor: pointer;
+    transform: rotate(180deg);
+}
+
+.nDiv {
+    width: 80%;
+    display: flex;
+    align-items: center;
+    border-bottom: solid 1px rgba(0, 0, 0, 0.24);
+    margin: auto;
+}
+
+.nDiv p {
+    margin-left: 5px;
+}
+
+/* ++++++++++++++++++++          CLINIC HISTORY          ++++++++++++++++++++ */
+
+.divSearch {
+    width: 90vw;
+    height: 10vh;
+    max-width: 400px;
+    background-color: var(--light-color);
+    border-radius: 10px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.searchData {
+    width: 90vw;
+    height: 55vh;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    overflow-y: scroll;
+    margin: 5vh;
+}
+
+.divDataSearch {
+    width: 150px;
+    background-color: var(--main-color);
+    border: solid 2px var(--main-color);
+    border-radius: 25px;
+    margin: 1vh;
+}
+
+.divDataSearchTitle {
+    width: 100%;
+    color: var(--light-color);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.divDataSearchID {
+    display: flex;
+    align-items: center;
+    background-color: var(--light-color);
+}
+
+.divDataSearchName {
+    display: flex;
+    align-items: center;
+    background-color: var(--light-color);
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+}
+
+.divDataSearchID p,
+.divDataSearchName p {
+    width: 40%;
+    text-align: center;
+}
+
+/* ++++++++++++++++++++          NOT FOUND          ++++++++++++++++++++ */
+
+.notFoundDiv {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--light-color);
+    justify-content: center;
+    align-items: center;
+    border-radius: 25px;
+    margin: auto;
+    width: 80vw;
+}
+
+.notFoundDiv h2 {
+    color: var(--main-color);
+    font-size: x-large;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* ++++++++++++++++++++          SETTING          ++++++++++++++++++++ */
+
+.divUser1{
+    width: 90vw;
+    height: 20vh;
+    border: 2px solid var(--main-color);
+    border-radius: 10px;
+    background-color: transparent;
+    position: relative;
+    margin: auto;
+}
+
+.divUser1::before{
+    content: "";
+    background: linear-gradient(90deg,transparent 0%, var(--dark-color)25%, transparent 50%);
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    left: -100%;
+    /* animation: div 1.5s infinite ease-out; */
+    z-index: -1;
+    border-radius: 10px;
+}
+
+@keyframes div {
+    0% {
+        left: 0%;
+    }
+    50% {
+        left: 90%;
+    }
+    100% {
+        left: 0%;
+    }
+}
+
+/* ++++++++++++++++++++          FOOTER          ++++++++++++++++++++ */
+
+.footer {
+    width: 100vw;
+    height: 5vh;
+    position: fixed;
+    bottom: 0px;
+    left: 0px;
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+    color: var(--dark-color);
+    font-size: 2vh;
+    z-index: 100;
+    margin: 0px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* ++++++++++++++++++++          INPUT          ++++++++++++++++++++ */
+
+.form-row {
+    display: flex;
+    width: 100vw;
+    max-width: 250px;
+    margin: 10px auto;
+    height: 5vh;
+}
+
+.form-row .input-data {
+    width: 100%;
+    height: 2vh;
+    margin: 2vh;
+    position: relative;
+}
+
+.form-row .input-data .ipt {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+    font-size: 3vh;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: transparent;
+    position: absolute;
+    bottom: 0.5vh;
+    left: 0vw;
+}
+
+.form-row .input-data .ipt:focus~label,
+.form-row .input-data .ipt:valid~label {
+    transform: translateY(-2vh);
+    font-size: 2vh;
+    color: var(--thrid-color);
+}
+
+.form-row .input-data label {
+    position: absolute;
+    pointer-events: none;
+    bottom: 1vh;
+    font-size: 3vh;
+    transition: transform 0.3s ease;
+    color: var(--dark-color);
+}
+
+.form-row .input-data .underline {
+    position: absolute;
+    bottom: 0px;
+    height: 1px;
+    width: 102%;
+    background: var(--second-color);
+}
+
+.form-row .input-data .underline:before {
+    position: absolute;
+    content: "";
+    height: 2px;
+    width: 100%;
+    background: var(--main-color);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.3s ease;
+}
+
+.form-row .input-data input:focus~.underline:before,
+.form-row .input-data input:valid~.underline:before {
+    transform: scale(1);
+}
+
+.submit-btn .input-data {
+    overflow: hidden;
+    height: 45px;
+    width: 150px;
+    border-radius: 25px;
+    position: relative;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0px 5px 10px var(--dark-color);
+    margin: 1vh auto;
+}
+
+.submit-btn .input-data .inner {
+    height: 100%;
+    width: 300%;
+    position: absolute;
+    left: -100%;
+    background: -webkit-linear-gradient(33deg, var(--main-color), var(--light-color), var(--main-color), var(--light-color), var(--main-color));
+    transition: all 0.4s;
+}
+
+.submit-btn .input-data:hover .inner {
+    left: 0;
+}
+
+.submit-btn .input-data .btn {
+    background: none;
+    border: none;
+    color: var(--dark-color);
+    font-size: 2vh;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    position: relative;
+    z-index: 5;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+    display: none;
+}

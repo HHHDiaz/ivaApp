@@ -1,0 +1,17 @@
+{
+    "name": "Archivo BCB",
+    "short_name": "Archivo BCB",
+    "description": "Para planimetría del archivo",
+    "background_color": "#f9f9f9",
+    "theme_color": "#1c3965",
+    "orientation": "portrait",
+    "display": "standalone",
+    "start_url": "./?utm_source=web_app_manifest",
+    "scope": "/",
+    "lang": "es-BO",
+    "icons": [{
+        "src": "https://i.ibb.co/V0P2bSrt/image500bcb.png",
+        "sizes": "500x500",
+        "type": "image/png"
+    }]
+}
