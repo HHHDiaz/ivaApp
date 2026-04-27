@@ -1,4 +1,3 @@
-import { API } from "../helpers/api.js";
 import { fetching } from "../helpers/fetching.js";
 import { $, ele, inputBtn, inputFormTN } from "../helpers/variables.js";
 
@@ -13,7 +12,7 @@ function clickSearch(e) {
     e.preventDefault()
     const VALUE = $('.searchHistory').value || 'all'
     const PATH = location.pathname
-    fetching(`${API}?sheet=Users&path=${PATH.slice(1)}&filter=${VALUE}&token=${JSON.parse(localStorage.getItem('token'))}`, 'dataHistory', 'GET', '')
+    // fetching(`${API}?sheet=Users&path=${PATH.slice(1)}&filter=${VALUE}&token=${JSON.parse(localStorage.getItem('token'))}`, 'dataHistory', 'GET', '')
 }
 
 export function dataSearch(json) {

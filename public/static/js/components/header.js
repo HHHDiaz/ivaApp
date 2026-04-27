@@ -1,6 +1,9 @@
-import { $, a, ele, img } from "../helpers/variables.js"
+import { $, $MAIN, a, ele, img } from "../helpers/variables.js"
 
-export default function header(){
+export default function header(data){
+    
+    $MAIN.insertAdjacentElement('beforeend', ele('header', 'header', ''))
+    
     const $HEADER = $('.header')
     $HEADER.insertAdjacentElement('beforeend', a('', 'aHeader', '/'))
     $('.aHeader').insertAdjacentElement('beforeend', img('./static/assets/img/logo.svg', 'logo', 'imgLogo'))
@@ -8,31 +11,17 @@ export default function header(){
     const $DIVHEADER = $('.divHeader')
     $DIVHEADER.insertAdjacentElement('beforeend', ele('h1','title','Dra. Ivana Ustariz'))
     $DIVHEADER.insertAdjacentElement('beforeend', ele('h2','subTitle','Pediatra'))
-    $HEADER.insertAdjacentElement('beforeend', a('', 'iconUser', '/setting'))
-
-    if (localStorage.getItem('token')){
-
+    console.log(data)
+    if (!data){
+        $HEADER.insertAdjacentElement('beforeend', a('', 'iconUser', '/login'))
+        $('.iconUser').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="var(--main-color)" class="userIcon" viewBox="0 0 16 16"><path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/><path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/></svg>'
     } else {
-        $('.iconUser').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="var(--main-color)" class="userIcon" viewBox="0 0 16 16"><path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492M5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0"/><path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115z"/></svg>'
+        if (data.patient.length > 0){
+            $HEADER.insertAdjacentElement('beforeend', a('', 'iconUser', '/profile'))
+            $('.iconUser').innerHTML = 'P'
+        } else {
+            return
+        }
     }
-    // $HEADER.insertAdjacentElement('beforeend', ele('div','svgDivNavbar2','<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="var(--dark-color)" class="navX" viewBox="0 0 16 16"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg>'))
-    // nav()
-}
-
-function nav(){
-    $('.svgDivNavbar1').addEventListener('click', () =>{
-        $('.navDivPC1').classList.add('navDivCel1')        
-        $('.navDivPC2').classList.add('navDivCel2')        
-        $('.navbar').style.display ='flex'
-        $('.navbar').classList.add('navCel')
-        $('.navbar').classList.remove('navbar')
-        $('.svgDivNavbar1').style.display = 'none'
-        $('.svgDivNavbar2').style.display = 'block'
-    })
-    $('.svgDivNavbar2').addEventListener('click', () =>{
-        $('.navCel').classList.add('navbar')
-        $('.navbar').style.display ='none'
-        $('.svgDivNavbar1').style.display = 'block'
-        $('.svgDivNavbar2').style.display = 'none'
-    })
+    
 }

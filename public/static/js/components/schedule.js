@@ -1,4 +1,3 @@
-import { API } from "../helpers/api.js"
 import { fetching } from "../helpers/fetching.js"
 import { $, $All, $C, ele, inputBtn, inputFormTN } from "../helpers/variables.js"
 
@@ -84,6 +83,6 @@ function scheduleSend() {
         let consult = $('.selectoption').value
 
         const OBJSCHEDULE = {'sheet':'Appointment', dateAppointment, hour, enrollment, iddate, consult }
-        fetching(API, 'schedule', 'POST', OBJSCHEDULE)
+        // fetching(API, 'schedule', 'POST', OBJSCHEDULE)
     })
 }

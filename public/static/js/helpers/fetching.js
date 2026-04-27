@@ -6,16 +6,14 @@ import { $ } from "./variables.js"
 export async function fetching(url, slc, met, obj) {
     $('.main').insertAdjacentElement("beforeend", loader())
     if (met === 'GET') {
-        await fetch(url)
+        await fetch(url, {
+                method: met
+            })
             .then((res) => (res.ok ? res.json() : Promise.reject(res)))
             .then((json) => {
                 resFetch(json, slc)
             })
             .catch(err => {
-                // if (slc === '/') {
-                //     resFetch(null, slc)
-                // } else {
-                // }
                 error(err)
             })
     } else {
@@ -29,7 +27,7 @@ export async function fetching(url, slc, met, obj) {
                 redirect: 'follow',
                 body: JSON.stringify(obj)
             })
-            .then((res) => (res ? resFetch({ "status": 200, "message": obj.message }, slc) : Promise.reject(res)))
+            .then((res) => (res ? resFetch({ status: 200, message: obj.message }, slc) : Promise.reject(res)))
             .catch(err => { error(err) })
     }
 }

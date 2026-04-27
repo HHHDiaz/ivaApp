@@ -1,0 +1,14 @@
+.formLogin {
+    width: 50vw;
+    max-width: 500px;
+    height: 40vh;
+    margin: 25vh auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 25px;
+    border: solid 2px var(--main-color);
+    background-color: var(--light-color);
+}

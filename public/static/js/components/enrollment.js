@@ -1,4 +1,3 @@
-import { API } from "../helpers/api.js";
 import { fetching } from "../helpers/fetching.js";
 import { $, $All, ele, inputBtn, inputFormTN } from "../helpers/variables.js";
 
@@ -38,6 +37,6 @@ export default function enrollment() {
         const NEWOBJ = { sheet: 'Enrollment', birthdate, name, address, mail, phone, sex }
         console.log(NEWOBJ)
 
-        fetching(`${API}`, 'enrollment', 'POST', NEWOBJ)
+        // fetching(`${API}`, 'enrollment', 'POST', NEWOBJ)
     }
 }

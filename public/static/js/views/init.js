@@ -1,7 +1,26 @@
-import { $, $All, ele } from "./variables.js";
+import header from "../components/header.js"
+import footer from "../components/footer.js"
+import { $, $All, $C, $MAIN, ele, inputBtn } from "../helpers/variables.js"
 
-export function slider() {
-    $('.section').insertAdjacentElement('beforeend', ele('div', 'slider', ''))
+export default function init(data) {
+    header(data.data)
+    $MAIN.insertAdjacentElement('beforeend', ele('section', 'section', ''))
+    $('.section').insertAdjacentElement('beforeend', ele('div', 'banner', ''))
+    $('.banner').insertAdjacentElement('beforeend', ele('div', 'banner1', ''))
+    $('.banner1').insertAdjacentElement('beforeend', ele('h2', 'bannerH3', '¡Hola!'))
+    $('.banner1').insertAdjacentElement('beforeend', ele('h4', 'bannerH4', 'Soy Ivana Ustariz,'))
+    $('.banner1').insertAdjacentElement('beforeend', ele('h4', 'bannerH4', 'Médico Especialista en Pediatría, medicina general y asesora de lactancia.'))
+    $('.banner1').insertAdjacentElement('beforeend', inputBtn('schedule', 'Agendar cita', '/schedule'))
+    $('.banner').insertAdjacentElement('beforeend', ele('div', 'banner2', ''))
+    $('.banner2').insertAdjacentElement('beforeend', ele('div', 'triangulo-redondeado', ''))
+    $('.banner2').insertAdjacentElement('beforeend', ele('div', 'svgContainer', ''))
+    $('.svgContainer').innerHTML = '<img src="./static/assets/img/pediatra.svg" alt="Mi SVG">'
+    if(data.data.patient.length > 0){  } else {slider()}
+    footer()
+}
+
+function slider() {
+    $MAIN.insertAdjacentElement('beforeend', ele('div', 'slider', ''))
     $('.slider').innerHTML = `
     <div class="slider-container">
     <div class="slider-track">
@@ -42,13 +61,13 @@ export function slider() {
   track.appendChild(firstClone);
   track.insertBefore(lastClone, slides[0]);
 
-  const allSlides = document.querySelectorAll('.slide');
+  const allSlides = $All('.slide');
   updatePosition();
 
   // Crear indicadores
   const realSlidesCount = slides.length;
   for (let i = 0; i < realSlidesCount; i++) {
-    const dot = document.createElement('span');
+    const dot = $C('span');
     dot.classList.add('dot');
     if (i === 0) dot.classList.add('active');
     dot.dataset.index = i + 1; // correlaciona con índice del slider
@@ -61,7 +80,7 @@ export function slider() {
   }
 
   function updatePagination() {
-    const dots = document.querySelectorAll('.pagination .dot');
+    const dots = $All('.pagination .dot');
     dots.forEach(dot => dot.classList.remove('active'));
 
     let pageIndex = index - 1;

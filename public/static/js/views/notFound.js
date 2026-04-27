@@ -1,7 +1,7 @@
-import { $, ele } from "../helpers/variables.js";
+import { $, $MAIN, ele } from "../helpers/variables.js";
 
 export default function notFound(){
-    $('.section').insertAdjacentElement('beforeend', ele('div','notFoundDiv',''))
+    $MAIN.insertAdjacentElement('beforeend', ele('div','notFoundDiv',''))
     $('.notFoundDiv').innerHTML = `
     <h2>404 Not Found</h2>
     <svg xmlns="http://www.w3.org/2000/svg" width="300" height="250" fill="var(--main-color)" class="bi bi-emoji-dizzy" viewBox="0 0 16 16">
